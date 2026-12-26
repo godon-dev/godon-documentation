@@ -54,7 +54,7 @@ This has several advantages:
 
 The mechanism is validated across coupling shapes — linear, deeply nonlinear cascaded, slowly drifting — with zero false positives on uncoupled controls, and the boundaries of the method are published as a measured map ([The Impulse Protocol](https://doi.org/10.5281/zenodo.21962956)). When systemtender A's push reaches systemtender B, we detect it — and measure it: the characterized edge carries a fitted response curve with honest error bars ([From Edges to Curves](https://doi.org/10.5281/zenodo.22127166)).
 
-Topology assembly is no longer the next step — it exists. The engine keeps the [connectome](https://godon-dev.github.io/godon-documentation/concept_connectome/): every node and every characterized edge it currently believes in, accumulated across campaigns, durable, exportable as a certified artifact. The map this post argues for is now the engine's kept object.
+Topology assembly is no longer the next step — it exists. The engine keeps the [connectome](https://godon-dev.github.io/godon-documentation/concept_wirkwit/): every node and every characterized edge it currently believes in, accumulated across campaigns, durable, exportable as a certified artifact. The map this post argues for is now the engine's kept object.
 
 What remains open — and what has closed since — is kept where it can stay current: the [open research](https://godon-dev.github.io/godon-documentation/open_research/) page.
 

@@ -56,7 +56,7 @@ and retirement requires it below the local measurement bar — remaining uncerta
 
 ## The Local Walk — Ambience Entries
 
-The same walk machinery measures a second, smaller object. An **ambience entry** is one parameter's own effect on its own reading, probed inside a small window around its current resting value while every other parameter holds still — the points are `(level, shift, bar)` like any curve, and the standing configuration the entry was measured at (the [ambience](concept_connectome.md#two-kinds-of-ground)) is part of its name.
+The same walk machinery measures a second, smaller object. An **ambience entry** is one parameter's own effect on its own reading, probed inside a small window around its current resting value while every other parameter holds still — the points are `(level, shift, bar)` like any curve, and the standing configuration the entry was measured at (the [ambience](concept_wirkwit.md#two-kinds-of-ground)) is part of its name.
 
 The discipline is unchanged, only fenced:
 
@@ -105,7 +105,7 @@ Curves persist across service restarts and are removed with their systemtender's
 
 ## See Also
 
-- [Connectome](concept_connectome.md) — holds both kinds of ground
+- [Wirkwit](concept_wirkwit.md) — holds both kinds of ground
 - [Interference Detection](concept_interference_detection.md) — the detection method underneath
 - [Detection Capabilities](detection_capabilities.md) — the validated boundary map
 - [Open Research](open_research.md) — what is deliberately not claimed yet

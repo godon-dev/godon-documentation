@@ -89,7 +89,7 @@ Each entry is work the papers name — lineage the method rests on, and the neig
 
 !!! quote "[16] [An Introduction to Cybernetics](https://doi.org/10.5962/bhl.title.5851)"
 
-    Ashby, 1956. The law of requisite variety: a controller must model the complexity of the environment it acts on. The connectome is that model, measured empirically rather than specified analytically.
+    Ashby, 1956. The law of requisite variety: a controller must model the complexity of the environment it acts on. The wirkwit is that model, measured empirically rather than specified analytically.
 
 ## Named Neighbors
 
