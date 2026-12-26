@@ -19,7 +19,7 @@ along with this godon. If not, see <http://www.gnu.org/licenses/>.
 
 ## Getting Started
 
-Everything in this walkthrough runs on **your machine**: your cluster, your bench simulator, your agents. No godon-dev credentials, no CI. When it's done you will have planted a coupling edge into a simulator with known ground truth, let two autonomous systemtenders discover and measure it through the shared substrate, read the measured response curves back out, and declared a wish that the engine planned, served, and held.
+Everything in this walkthrough runs on **your machine**: your cluster, your bench simulator, your agents. No godon-dev credentials, no CI. When it's done you will have planted a coupling edge into a simulator with known ground truth, let two autonomous systemtenders discover and measure it through the shared substrate, read the measured map — the *wirkwit* — back out (its edges and response curves), and declared a wish that the engine planned, served, and held.
 
 Budget **45-90 minutes**, most of it waiting while the agents work.
 
@@ -28,7 +28,7 @@ A running godon stack. If you haven't set it up yet, see [Setup](setup.md). You'
 - Linux host with the godon helm chart deployed on a kind cluster ([Setup](setup.md))
 - `kubectl` configured with the kind kubeconfig
 - Docker (for the bench simulator and the godon CLI)
-- `jq` and `curl`
+- `jq` and `curl` — for the bench simulator's own doors; everything on the godon side goes through the CLI
 
 The walkthrough uses the **generic bench** — a configurable synthetic coupling simulator with known ground truth. You plant the coupling (topology, strength, shape, noise), the engine discovers it, and you compare. Two autonomous systemtenders run against two coupled bench nodes; each one discovers the other through the shared substrate.
 
@@ -206,6 +206,7 @@ Note how the pieces connect: `targetRefs: ["generic-node-1"]` refers to the targ
 Now create the objects through the API, using the godon CLI (public image from ghcr; it converts the YAML into API calls). `<version>` is a released tag — drop it to track the current release:
 
 ```bash
+# <version>: a released tag of the CLI (see ghcr) — name it; do not rely on a moving tag
 CLI="docker run --rm --network host -v /tmp/godon-scenario:/work:ro -w /work ghcr.io/godon-dev/godon-cli:<version>"
 API="--hostname 127.0.0.3 --port 9090 --insecure"
 
@@ -216,8 +217,8 @@ $CLI $API systemtender create --name=bench-char-1 --file=systemtender-1.yml
 $CLI $API systemtender create --name=bench-char-2 --file=systemtender-2.yml
 
 # Capture the systemtender UUIDs — the results in step 5 are keyed by them
-SYSTEMTENDER_1_UUID=$(curl -s http://127.0.0.3:9090/systemtenders | jq -r '.[] | select(.name=="bench-char-1") | .id')
-SYSTEMTENDER_2_UUID=$(curl -s http://127.0.0.3:9090/systemtenders | jq -r '.[] | select(.name=="bench-char-2") | .id')
+SYSTEMTENDER_1_UUID=$($CLI $API --output json systemtender list | jq -r '.[] | select(.name=="bench-char-1") | .id')
+SYSTEMTENDER_2_UUID=$($CLI $API --output json systemtender list | jq -r '.[] | select(.name=="bench-char-2") | .id')
 echo "sender: ${SYSTEMTENDER_1_UUID}, receiver: ${SYSTEMTENDER_2_UUID}"
 ```
 
@@ -240,69 +241,60 @@ The result is a **response curve per (sender, parameter, channel)** — the meas
 Progress: check the systemtender states and give it time. First probe blocks typically appear within ~15 minutes; a complete carrier curve at these block sizes takes 30-75 minutes.
 
 ```bash
-curl -s http://127.0.0.3:9090/systemtenders/${SYSTEMTENDER_1_UUID} | jq '{status, name}'
+$CLI $API systemtender show --id=${SYSTEMTENDER_1_UUID}
 ```
 
-While the run is in progress (or after), query the causal service directly:
+While the run is in progress (or after), read the map through the API with the CLI's `wirkwit` commands — no port-forward, the API relays to the causal service:
 
 ```bash
-CAUSAL_POD=$(kubectl get pods -n godon -l component=godon-causal -o jsonpath='{.items[0].metadata.name}')
-kubectl port-forward -n godon --address 127.0.0.3 "${CAUSAL_POD}" 9091:8091 &
-sleep 3
+# All measured response curves — the coupling map, one row per curve
+$CLI $API wirkwit curves
 
-# Detection verdict for one direction (sender -> receiver)
-curl -s http://127.0.0.3:9091/detect/${SYSTEMTENDER_1_UUID}/${SYSTEMTENDER_2_UUID} | jq .
-
-# All measured response curves — the coupling map
-curl -s http://127.0.0.3:9091/curves | jq '.curves[] | {sender_id, receiver_id, param, channel, points: .state.points}'
+# The same curves in full, every point with its bar
+$CLI $API --output json wirkwit curves | jq '.curves[] | {sender_id, receiver_id, param, channel, points: .state.points}'
 ```
 
-The `/detect` response reports per-channel rising/falling edges with confidence; `/curves` returns every measured `(level, shift, bar)` triple — level on the sender's parameter grid, measured shift on the receiver's objective, and the uncertainty bar from the raw samples.
+Each curve is a list of `(level, shift, bar)` triples — level on the sender's parameter grid, measured shift on the receiver's objective, and the uncertainty bar from the raw samples. (The per-direction detection verdict is the one read only the causal service answers itself: port-forward the `godon-causal` pod and ask `/detect/<sender>/<receiver>` — per-channel rising and falling edges with confidence.)
 
 For the planted topology above, expect: `param_1` of the sender showing a saturation-shaped curve on the receiver's `objective_0`, `param_0`/`param_2` flat (they carry no weight), and `objective_1` flat (the edge feeds channel 0 only). Curves keyed the other direction (node-2 as sender) stay flat — nothing is planted that way.
 
-The same map through the API — the `/connectome` family, no causal port-forward needed (the API relays). Small examples, one concern each:
+The same map through the CLI — the `wirkwit` family; no port-forward, the API relays. Small examples, one concern each:
 
-**Query it.** The live connectome — every node and characterized edge currently believed in:
+**Query it.** The live wirkwit — every node and characterized edge currently believed in:
 
 ```bash
-curl -s http://127.0.0.3:9090/connectome | jq '{built_at, nodes: (.nodes | length)}'
+$CLI $API wirkwit show
 ```
 
 **Interpret it.** The edges are the measured coupling. Each detected edge says: this sender's push shifts that receiver's channel, with what confidence, over what noise floor:
 
 ```bash
-curl -s http://127.0.0.3:9090/connectome | \
+$CLI $API --output json wirkwit show | \
   jq '.edges[] | select(.detected) | {sender_id, receiver_id, channel, confidence, noise_floor}'
 ```
 
 For the planted topology, expect exactly one detected edge — your node-1 → node-2 coupling — and its confidence against the noise floor tells you how firmly the engine believes it.
 
-**Export it.** The artifact is the map persisted at last build — complete at build time, the citable object ([Connectome](concept_connectome.md)):
+**Export it.** The artifact is the map persisted at last build — complete at build time, the citable object ([Wirkwit](concept_wirkwit.md)):
 
 ```bash
-curl -s http://127.0.0.3:9090/connectome/artifact > /tmp/connectome.json
-jq '{built_at, edges: (.edges | length), curves: (.curves | length)}' /tmp/connectome.json
+$CLI $API --output json wirkwit artifact > /tmp/wirkwit.json
+jq '{built_at, edges: (.edges | length), curves: (.curves | length)}' /tmp/wirkwit.json
 ```
 
 **Ask it — one hop.** If the sender pushes, what shifts? Reads never touch the system:
 
 ```bash
-cat > /tmp/predict.json <<EOF
-{"sender_id": "${SYSTEMTENDER_1_UUID}", "impulse_scale": 1.0}
-EOF
-curl -s -X POST http://127.0.0.3:9090/connectome/predict \
-  -H 'content-type: application/json' \
-  -d @/tmp/predict.json | jq .
+$CLI $API wirkwit predict --sender=${SYSTEMTENDER_1_UUID} --impulse=1.0
 ```
 
 One prediction per measured path from the sender; an ask outside the measured range is refused rather than extrapolated.
 
-**Ask it — chains.** The same ask walks whole measured chains — `/connectome/predict/multihop` with the same body — composing the measured pieces to the far end.
+**Ask it — chains.** The same ask walks whole measured chains — `wirkwit predict --multihop` with the same flags — composing the measured pieces to the far end.
 
 **Scout a wish from it.** The prediction names the shift a push causes — wish for values the map says are reachable: read the current value (step 6 does), predict where it can go (above), and cut the band around a value the map can reach. Two honest caveats: predictions are linearized from the measured curves, and the map scouts — the judge settles. The wish's verdicts come from live readings, never from the prediction.
 
-Two more reads in the family: `/connectome/impact/{systemtender_id}` — what a systemtender's probing has moved across the map — and `/connectome/causes/{systemtender_id}` — the measured causes upstream of its nodes.
+Two more reads in the family: `wirkwit impact --id=<systemtender>` — what a systemtender's probing has moved across the map — and `wirkwit causes --id=<systemtender>` — the measured causes upstream of its nodes.
 
 This is the same measured map the wish planner compiles against in step 6: the map that predicts is the map that steers.
 
@@ -329,18 +321,16 @@ cat > /tmp/wish.json <<EOF
 }
 EOF
 
-WISH_ID=$(curl -s -X POST http://127.0.0.3:9090/wishes \
-  -H 'content-type: application/json' \
-  -d @/tmp/wish.json | jq -r .id)
+WISH_ID=$($CLI $API --output json wish declare --file=/tmp/wish.json | jq -r .id)
 echo "wish: ${WISH_ID}"
 ```
 
 Watch it live:
 
 ```bash
-curl -s http://127.0.0.3:9090/wishes | jq '.[] | {id, state}'
+$CLI $API wish list
 
-curl -s http://127.0.0.3:9090/wishes/${WISH_ID} | jq '{state, events: [.events[] | {type, at}]}'
+$CLI $API wish show --id=${WISH_ID}
 ```
 
 The wish moves `declared → planned → acted`: the door validates the grammar before any planning, the map compiles the claim into an input setting (the measured map decides which input serves the claim), and the assigned systemtender applies it and holds. Every judge verdict is the conjunction — each claim read against its band, with its evidence in the event history. A wish that cannot be kept is refused by name, never silently degraded.
@@ -350,7 +340,7 @@ One timing rule: the map needs measured curves on the path before it can plan �
 When done, close it — the serving systemtender releases its setting back to neutral:
 
 ```bash
-curl -s -X POST http://127.0.0.3:9090/wishes/${WISH_ID}/close | jq '{state}'
+$CLI $API wish close --id=${WISH_ID}
 ```
 
 The payload grammar — type stated, claims under terms, limits, budget — is documented in the [Configuration Guide](config_guide.md#the-shape-of-a-wish-declaration); the record's lifecycle in [Wish](concept_wish.md).
@@ -363,14 +353,14 @@ Run the same walkthrough with the edge strength set to `0.0` in `topology.yaml` 
 
 ```bash
 # Close the wish if you have not already — it binds nothing once closed
-curl -s -X POST http://127.0.0.3:9090/wishes/${WISH_ID}/close > /dev/null
+$CLI $API wish close --id=${WISH_ID}
 
 # Purge the systemtenders — their measured curves and observation rows are removed with them
 $CLI $API systemtender purge --force --id=${SYSTEMTENDER_1_UUID}
 $CLI $API systemtender purge --force --id=${SYSTEMTENDER_2_UUID}
 
-# Remove the targets (ids from: curl -s http://127.0.0.3:9090/targets)
-curl -s -X DELETE http://127.0.0.3:9090/targets/<target-id>
+# Remove the targets (ids from: $CLI $API target list)
+$CLI $API target delete --id=<target-id>
 
 docker rm -f bench-generic
 ```

@@ -232,7 +232,7 @@ Godon can discern interference between HPA and VPA decisions, and tend autoscale
 |---------|-------|--------|----------|-----|--------|------------|---------|
 | **Holds declared intents (wishes)** | **Yes** | No | No | No | No | No | No |
 | **Refusal with named reason** | **Yes** | No | No | No | No | No | No |
-| **Measured map (connectome)** | **Yes** | No | No | No | No | No | No |
+| **Measured map (wirkwit)** | **Yes** | No | No | No | No | No | No |
 | **Coupling Detection** | **Yes** | No | No | No | No | No | No |
 | **Topology Discovery** | **Yes** | No | No | No | No | No | No |
 | **Isolation Certification** | **Yes** | No | No | No | No | No | No |

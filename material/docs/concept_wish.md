@@ -41,7 +41,7 @@ further options may ride any declaration, both optional with defaults:
 - **[Steer — the Hold](#steer-the-hold)** — keeps chosen outcomes in their bands, under terms
 - **[Seek — the Walk](#seek-the-walk)** — commissions a measured search over a region of dials, under a budget
 
-The connectome is what a wish is served on — a steer claim must resolve to a measured entry in the map ([Connectome](concept_connectome.md)); a seek's criterion names a reading the map knows; a wish on a systemtender's own reading is answered from the [local ground](concept_connectome.md#two-kinds-of-ground) at the current ambience. And when the map already answers a seek's question, the wish is refused with the reading inside the refusal — the refusal is the answer.
+The wirkwit is what a wish is served on — a steer claim must resolve to a measured entry in the map ([Wirkwit](concept_wirkwit.md)); a seek's criterion names a reading the map knows; a wish on a systemtender's own reading is answered from the [local ground](concept_wirkwit.md#two-kinds-of-ground) at the current ambience. And when the map already answers a seek's question, the wish is refused with the reading inside the refusal — the refusal is the answer.
 
 ### The Record Is the Safety Device
 
@@ -63,7 +63,7 @@ Each claim names one measured value and the band to keep it in:
 
 | Field | Meaning |
 |-------|---------|
-| **outcome** | Plain name of the measured value — must resolve to exactly one entry in the connectome's outcome registry |
+| **outcome** | Plain name of the measured value — must resolve to exactly one entry in the map's outcome registry |
 | **band** | `lo` / `hi` / `target` — the acceptable band, in the outcome's own measurement units |
 
 #### Terms
@@ -118,7 +118,7 @@ seek:   declared ──▶ planned ──▶ assigned ──▶ returned
             └──▶ plan_error
 ```
 
-The events — `declared`, `planned`, `assigned`, `refused`, `acted`, `landed`, `missed`, `re_opened`, `corrected`, `returned`, `closed`, `plan_error` — are the truth: the full history is kept, and the state is derived from it on read, never stored. A standing refusal — the latest event a refusal, no serve since — reads as the state `unservable`, with the refusal's reason standing beside it. Each event may carry its evidence; a refusal names its binding constraint ("target outside measured range"). A wish naming a reading the map has not measured is refused with what *is* measurable — an answer, never an error. And a wish on a systemtender's own reading consults the [ambience entry](concept_connectome.md#two-kinds-of-ground) at the current ambience: outside the entry's measured window it is refused with its numbers ("at this ambience the measured span is [a, b]; your band asks [c, d]"); when the standing configuration has moved, the ground is re-measured first. `plan_error` marks a planning failure on either grammar; the reason rides the event.
+The events — `declared`, `planned`, `assigned`, `refused`, `acted`, `landed`, `missed`, `re_opened`, `corrected`, `returned`, `closed`, `plan_error` — are the truth: the full history is kept, and the state is derived from it on read, never stored. A standing refusal — the latest event a refusal, no serve since — reads as the state `unservable`, with the refusal's reason standing beside it. Each event may carry its evidence; a refusal names its binding constraint ("target outside measured range"). A wish naming a reading the map has not measured is refused with what *is* measurable — an answer, never an error. And a wish on a systemtender's own reading consults the [ambience entry](concept_wirkwit.md#two-kinds-of-ground) at the current ambience: outside the entry's measured window it is refused with its numbers ("at this ambience the measured span is [a, b]; your band asks [c, d]"); when the standing configuration has moved, the ground is re-measured first. `plan_error` marks a planning failure on either grammar; the reason rides the event.
 
 Wishes coexist by asking, not by winning: every plan is checked against
 what other active wishes hold, and a plan that would push a held band
@@ -143,7 +143,7 @@ The serving loop for holds has flown end-to-end: a wish landed and held its band
 ---
 
 ### See Also
-- [Connectome](concept_connectome.md) — The map a wish is served on
+- [Wirkwit](concept_wirkwit.md) — The map a wish is served on
 - [Systemtender](concept_systemtender.md) — The agent that serves wishes and runs the walks
 - [Guardrails](concept_guardrails.md) — Limits are guardrails on serving
 - [Interference Detection](concept_interference_detection.md) — The coupling a wish moves through

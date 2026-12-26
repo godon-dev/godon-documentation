@@ -34,7 +34,7 @@ godon ships an MCP server (`godon-mcp`) as part of the Helm chart. Any MCP-compa
 | **Port** | 3001 |
 | **Endpoint** | `http://<host>:3001/mcp` — or `http://<host>:3001/sse` for legacy SSE clients |
 
-Management and steering tools proxy the godon API. The credential, target, and wish families track the REST API one-to-one; the systemtender family does so except for config updates, which are REST-only today — never papered over, stated per family. The connectome tools read the causal map service directly — the same map the REST `/connectome` family relays — so an LLM sees exactly what the system currently believes.
+Management and steering tools proxy the godon API. The credential, target, and wish families track the REST API one-to-one; the systemtender family does so except for config updates, which are REST-only today — never papered over, stated per family. The wirkwit tools read the causal map service directly — the same map the REST `/wirkwit` family relays — so an LLM sees exactly what the system currently believes.
 
 ### Available Tools
 
@@ -78,17 +78,17 @@ Management and steering tools proxy the godon API. The credential, target, and w
 | `wish_update` | Correct a wish: the holder restates the claims (and terms) on the same identity; the previous band and the reason are stamped into the trail, then it re-plans. Works on living and unheld wishes |
 | `wish_delete` | Purge a wish: closes it first (releasing the held setting), then removes the record and its event history. Forgetting, not stopping |
 
-#### The map (connectome)
+#### The map (wirkwit)
 
 | Tool | Description |
 |------|-------------|
-| `connectome_get` | The live map: every node and characterized edge, with fitted response, confidence, and noise floor. Partial by design and always aging — check freshness before trusting |
-| `connectome_curves` | The measured response curves: per edge, probe levels with measured shifts and honest error bars |
-| `connectome_artifact` | The exported map artifact: the full connectome with curves and metadata, as persisted at last build |
-| `connectome_predict` | Predict the one-hop shift at a receiver for a push on a sender, linearized from the measured map. Reads never touch the system |
-| `connectome_predict_multihop` | Predict the composed cascade shift along a measured path, linearized. Reads never touch the system |
-| `connectome_impact` | What a given systemtender's probing has moved: its measured impact across the map |
-| `connectome_causes` | What feeds a given systemtender's nodes: the measured causes upstream of its patch of the map |
+| `wirkwit_get` | The live map: every node and characterized edge, with fitted response, confidence, and noise floor. Partial by design and always aging — check freshness before trusting |
+| `wirkwit_curves` | The measured response curves: per edge, probe levels with measured shifts and honest error bars |
+| `wirkwit_artifact` | The exported map artifact: the full wirkwit with curves and metadata, as persisted at last build |
+| `wirkwit_predict` | Predict the one-hop shift at a receiver for a push on a sender, linearized from the measured map. Reads never touch the system |
+| `wirkwit_predict_multihop` | Predict the composed cascade shift along a measured path, linearized. Reads never touch the system |
+| `wirkwit_impact` | What a given systemtender's probing has moved: its measured impact across the map |
+| `wirkwit_causes` | What feeds a given systemtender's nodes: the measured causes upstream of its patch of the map |
 
 #### Health
 
@@ -195,4 +195,4 @@ And to ask what the system actually believes:
 How does rmem move RTT according to the map, and how fresh is that knowledge?
 ```
 
-`connectome_get` and `connectome_curves` answer with the measured map: fitted responses with confidence and noise floor, probe levels with honest error bars. The map is partial by design — curves exist only where the system has probed — and always aging.
+`wirkwit_get` and `wirkwit_curves` answer with the measured map: fitted responses with confidence and noise floor, probe levels with honest error bars. The map is partial by design — curves exist only where the system has probed — and always aging.
