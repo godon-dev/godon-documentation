@@ -9,7 +9,7 @@ description: "Every territory is made of a medium, and the practice grows around
 
 # A Territory Made of Relations
 
-*Rewritten October 2026. The original garden framing retired first; an interim version carried a gallery of near-miss analogies. This one runs a single line instead — every territory is made of a medium, and this medium is relations. The numbers are the same earned ones.*
+*Rewritten October 2026. The original garden framing retired first; an interim version carried a gallery of near-miss analogies. This one runs a single line instead — every territory is made of a medium, and this medium is relations. The numbers are the same earned ones. December 2026: the measured map's name is the wirkwit (formerly the connectome); this post's wording and links follow.*
 
 On a floor that runs software, things adjust themselves. A cooling controller follows a temperature. A scheduler rebalances load. A search agent tries parameter values one after another and keeps what works. None of these actors was placed with the others in mind, and they share their mediums anyway: memory bandwidth, heat, power — and, one layer up, structure itself — schemas, queues, the values one service assumes about another. When the scheduler's move shifts the cooling controller's readings, the controller acts on a cause it cannot name.
 
@@ -41,7 +41,7 @@ Probing is not a preference; it is forced. Anything gathered while the agents me
 
 ## The Living Map
 
-Each measured edge is banked into a wiring map — the [connectome](https://godon-dev.github.io/godon-documentation/concept_wirkwit/) — that persists across campaigns, so every survey begins where the last one ended. The map is candid about its gaps: an absent edge means not yet probed, or too weak to measure, and the map does not claim to know which. And the map ages by nature, not by neglect — its terrain is parameter spaces, and parameter spaces keep changing; drift is not weather on the territory, it is the territory's substance moving. So the map is built to age: it predicts — if this node moves, that one answers — and when a prediction fails, the failure localizes the change and the neighborhood is measured again. A map that keeps itself honest by failing.
+Each measured edge is banked into a wiring map — the [wirkwit](https://godon-dev.github.io/godon-documentation/concept_wirkwit/) — that persists across campaigns, so every survey begins where the last one ended. The map is candid about its gaps: an absent edge means not yet probed, or too weak to measure, and the map does not claim to know which. And the map ages by nature, not by neglect — its terrain is parameter spaces, and parameter spaces keep changing; drift is not weather on the territory, it is the territory's substance moving. So the map is built to age: it predicts — if this node moves, that one answers — and when a prediction fails, the failure localizes the change and the neighborhood is measured again. A map that keeps itself honest by failing.
 
 ## The Practice
 

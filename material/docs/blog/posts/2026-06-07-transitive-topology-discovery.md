@@ -10,7 +10,7 @@ description: "Each detection reveals one edge in a coupling graph. Accumulated e
 
 # How Live Systems Reveal Their Own Structure — Transitive Topology Discovery
 
-*Revised October 2026 — the sections on where the work stands now state what has since shipped, and the wording follows the engine's current terms: tending, not optimizing. The argument is unchanged.*
+*Revised October 2026 — the sections on where the work stands now state what has since shipped, and the wording follows the engine's current terms: tending, not optimizing. The argument is unchanged. December 2026: the measured map's name is the wirkwit (formerly the connectome); this post's wording and links follow.*
 
 When godon detects interference between two systemtenders, it reveals one edge. Systemtender A's guarded pushes shift systemtender B's objectives. That's one coupling path — one connection you didn't know existed.
 
@@ -54,7 +54,7 @@ This has several advantages:
 
 The mechanism is validated across coupling shapes — linear, deeply nonlinear cascaded, slowly drifting — with zero false positives on uncoupled controls, and the boundaries of the method are published as a measured map ([The Impulse Protocol](https://doi.org/10.5281/zenodo.21962956)). When systemtender A's push reaches systemtender B, we detect it — and measure it: the characterized edge carries a fitted response curve with honest error bars ([From Edges to Curves](https://doi.org/10.5281/zenodo.22127166)).
 
-Topology assembly is no longer the next step — it exists. The engine keeps the [connectome](https://godon-dev.github.io/godon-documentation/concept_wirkwit/): every node and every characterized edge it currently believes in, accumulated across campaigns, durable, exportable as a certified artifact. The map this post argues for is now the engine's kept object.
+Topology assembly is no longer the next step — it exists. The engine keeps the [wirkwit](https://godon-dev.github.io/godon-documentation/concept_wirkwit/): every node and every characterized edge it currently believes in, accumulated across campaigns, durable, exportable as a certified artifact. The map this post argues for is now the engine's kept object.
 
 What remains open — and what has closed since — is kept where it can stay current: the [open research](https://godon-dev.github.io/godon-documentation/open_research/) page.
 
@@ -68,7 +68,7 @@ If you're running five, or ten, or fifty — pairwise detection isn't enough. Yo
 
 The topology is knowledge about the system itself — independent of any single campaign. It describes the hidden structure that affects every agent operating on the system.
 
-This knowledge is no longer ephemeral. The connectome persists: each campaign banks its measured edges in the map, and the next starts from where the last one left off. The topology — once discovered — is durable. It changes slowly because the physical and logical coupling paths change slowly. Shared memory bandwidth doesn't rearrange itself overnight. Thermal coupling between subsystems persists across software updates.
+This knowledge is no longer ephemeral. The wirkwit persists: each campaign banks its measured edges in the map, and the next starts from where the last one left off. The topology — once discovered — is durable. It changes slowly because the physical and logical coupling paths change slowly. Shared memory bandwidth doesn't rearrange itself overnight. Thermal coupling between subsystems persists across software updates.
 
 Each detection refines the graph. Each campaign adds edges. The topology accumulates. Over time, the map becomes more complete than any single campaign could produce.
 
