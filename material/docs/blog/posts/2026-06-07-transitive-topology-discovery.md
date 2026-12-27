@@ -10,7 +10,7 @@ description: "Each detection reveals one edge in a coupling graph. Accumulated e
 
 # How Live Systems Reveal Their Own Structure — Transitive Topology Discovery
 
-*Revised October 2026 — the sections on where the work stands now state what has since shipped, and the wording follows the engine's current terms: tending, not optimizing. The argument is unchanged. December 2026: the measured map's name is the wirkwit (formerly the connectome); this post's wording and links follow.*
+*Revised October 2026 — the sections on where the work stands now state what has since shipped, and the wording follows the engine's current terms: tending, not optimizing. The argument is unchanged. December 2026: the measured map's name is the wirkwit; this post's wording and links follow.*
 
 When godon detects interference between two systemtenders, it reveals one edge. Systemtender A's guarded pushes shift systemtender B's objectives. That's one coupling path — one connection you didn't know existed.
 
