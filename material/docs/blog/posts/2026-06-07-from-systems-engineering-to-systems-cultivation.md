@@ -9,7 +9,7 @@ description: "Every territory is made of a medium, and the practice grows around
 
 # A Territory Made of Relations
 
-*Rewritten October 2026. The original garden framing retired first; an interim version carried a gallery of near-miss analogies. This one runs a single line instead — every territory is made of a medium, and this medium is relations. The numbers are the same earned ones. December 2026: the measured map's name is the wirkwit (formerly the connectome); this post's wording and links follow.*
+*Rewritten October 2026. The original garden framing retired first; an interim version carried a gallery of near-miss analogies. This one runs a single line instead — every territory is made of a medium, and this medium is relations. The numbers are the same earned ones. December 2026: the measured map's name is the wirkwit; this post's wording and links follow.*
 
 On a floor that runs software, things adjust themselves. A cooling controller follows a temperature. A scheduler rebalances load. A search agent tries parameter values one after another and keeps what works. None of these actors was placed with the others in mind, and they share their mediums anyway: memory bandwidth, heat, power — and, one layer up, structure itself — schemas, queues, the values one service assumes about another. When the scheduler's move shifts the cooling controller's readings, the controller acts on a cause it cannot name.
 

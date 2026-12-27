@@ -23,7 +23,7 @@ along with this godon. If not, see <http://www.gnu.org/licenses/>.
 
 ## Wirkwit
 
-The **wirkwit** is the system's measured wiring map: every node and every characterized edge the system currently believes in — each edge carrying a fitted response, a confidence, and a noise floor. It is the formal name for the map the engine keeps — the wit the tending works: it works because it is worked. (Older posts call it the connectome; the API's former `/connectome` routes still answer as aliases.)
+The **wirkwit** is the system's measured wiring map: every node and every characterized edge the system currently believes in — each edge carrying a fitted response, a confidence, and a noise floor. It is the formal name for the map the engine keeps — the wit the tending works: it works because it is worked.
 
 The map is not inferred from observation. It is measured by driven pressure: one parameter is pushed, the responses elsewhere are read, and coupling that answers becomes an edge with a curve. The live system is the model — the wirkwit is its measured part.
 
@@ -37,8 +37,6 @@ Curves exist only where probed. The wirkwit is an honest map of what has been me
 |------|-------|--------|
 | **Live wirkwit** | `/wirkwit` | The living partial map — every node and characterized edge currently believed in |
 | **Artifact** | `/wirkwit/artifact` | The certified export, persisted at last build — complete at build time, the citable object |
-
-The former `/connectome…` paths remain as aliases of the same doors.
 
 The distinction is deliberate: the live map grows with every probe; the artifact freezes a build of it for citation and comparison.
 
@@ -102,7 +100,7 @@ Refusal instead of extrapolation: an ask outside the measured range is refused �
 
 ### Surface
 
-The wirkwit is readable through the REST API's `/wirkwit` family (relayed to the causal service; the former `/connectome` paths answer as aliases), through the `wirkwit_*` MCP tools (the `connectome_*` names still answer), and in the OpenAPI `wirkwit` group — see [API](api.md) and [MCP Interface](mcp.md).
+The wirkwit is readable through the REST API's `/wirkwit` family (relayed to the causal service), through the `wirkwit_*` MCP tools, and in the OpenAPI `wirkwit` group — see [API](api.md) and [MCP Interface](mcp.md).
 
 ---
 
